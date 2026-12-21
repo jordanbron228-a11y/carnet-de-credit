@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet de crédit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6D28D9">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>:root{--bg:#0A0B2A;--card:#15173F;--card2:#1C1F55;--ink:#fff;--soft:#A9AEDD;--line:#2B2F6E;--g:#6D28D9;--g2:#22C55E;--red:#F43F5E;--gold:#F2B705;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(120% 55% at 50% 0,#1D1F75 0,#0A0B2A 62%) fixed,#0A0B2A;color:var(--ink);font:16px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:12px 16px 175px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+option{background:#15173F;color:#fff}
+.top{display:flex;align-items:center;gap:12px;margin:6px 0 14px}.top>svg{width:46px;flex:none}
+.top h1{font-size:1.5rem;font-weight:800;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}.top p{margin:0;color:var(--soft);font-size:.9rem}.tt{flex:1;min-width:0}
+.ib{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:#fff;font-weight:800;font-size:1.1rem;flex:none}
+.banner{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2A2DA8,#4B2BC9 60%,#2B2F8F);border:1.5px solid #6D5CF0;border-radius:24px;padding:14px 16px;margin-bottom:14px}
+.banner svg{width:104px;flex:none}.banner h2{font-size:1.55rem;margin:0;line-height:1.1;overflow-wrap:anywhere}.banner p{margin:6px 0 0;color:#DDE0FF}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.sc{border-radius:18px;padding:14px 12px;display:flex;gap:10px;align-items:center;min-width:0;animation:rise .5s both}
+.sc:nth-child(2){animation-delay:.07s}.sc:nth-child(3){animation-delay:.14s}.sc:nth-child(4){animation-delay:.21s}
+.ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.25rem;flex:none}
+.mid{flex:1;min-width:0}.mid b{display:block}.mid>small{display:block;color:var(--soft)}
+.sc .l{display:block;font-size:.8rem;opacity:.9}.sc b{display:block;font-size:1.15rem;line-height:1.15;overflow-wrap:anywhere}.sc b small{font-size:.68rem;margin-left:3px;font-weight:600}
+.st-b{background:linear-gradient(135deg,#1D4ED8,#3B82F6)}.st-g{background:linear-gradient(135deg,#15803D,#22C55E)}.st-r{background:linear-gradient(135deg,#BE123C,#F43F5E)}.st-p{background:linear-gradient(135deg,#5B21B6,#8B5CF6)}
+h2.sh{font-size:1.15rem;margin:6px 0 10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:10px 6px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--soft);font-weight:700}
+.tab.on{background:linear-gradient(90deg,#6D28D9,#8B5CF6);color:#fff;border-color:#8B5CF6}
+.search{width:100%;font:inherit;color:#fff;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:12px}
+.client{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;transition:transform .15s}
+.client:active,.ti:active{transform:scale(.97)}
+.in .client,.in .op,.in .ti{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*55ms)}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.amt{font-weight:800;white-space:nowrap}.s-late{color:#FB7185}.s-run{color:#FFB020}.s-soon,.s-paid{color:#4ADE80}
+.badge{padding:3px 12px;border-radius:99px;font-size:.75rem;font-weight:700;color:#fff}
+.b-late{background:#E11D48}.b-run{background:#2563EB}.b-soon{background:#16A34A}.b-paid{background:#15803D}
+.addbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 32px);max-width:528px;background:linear-gradient(90deg,#6D28D9,#8B5CF6);color:#fff;border:0;border-radius:18px;padding:16px;font-weight:800;font-size:1.05rem;box-shadow:0 10px 28px rgba(109,40,217,.55);z-index:4}.addbtn:active{transform:translateX(-50%) scale(.97)}.hide{display:none}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;display:flex;background:#0E1036;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;z-index:5}
+.nv{flex:1;background:none;border:0;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;min-height:56px;font-size:.74rem;font-weight:600;border-radius:16px}
+.nv svg{width:24px;height:24px}.nv.on{color:#fff;background:linear-gradient(180deg,rgba(124,58,237,.35),rgba(124,58,237,.05));box-shadow:inset 0 -3px 0 #8B5CF6}
+.tl{border-left:2px solid var(--line);margin-left:20px}
+.ti{position:relative;display:flex;width:100%;text-align:left;background:none;color:#fff;border:0;padding:6px 0 18px 30px}
+.tdot{position:absolute;left:-21px;top:4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800}.pp{background:#16A34A}.cc{background:#4F46E5}
+.tam{display:block;font-weight:800;font-size:1.1rem}.tam.g{color:#4ADE80}
+.donutc{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center}.donut{width:170px;flex:none}
+.seg{animation:dr 1s ease-out both}@keyframes dr{from{stroke-dasharray:0 339.29}}
+.lg{display:flex;gap:10px;align-items:center;margin:8px 0}.ld{width:12px;height:12px;border-radius:50%;flex:none}
+.rate{display:flex;justify-content:space-between;align-items:flex-end;background:linear-gradient(135deg,#3B1C9E,#5B21F5);border-radius:18px;padding:14px 18px;margin-top:14px}
+.rate small{display:block;color:#DDE0FF}.rate b{font-size:2.2rem}.bars{display:flex;gap:6px;align-items:flex-end;height:60px}.bars i{display:block;width:14px;background:#60A5FA;border-radius:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+input.f,select.f,textarea.f{width:100%;font:inherit;color:#fff;background:#0E1036;border:1.5px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+textarea.f{resize:none}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{border:0;border-radius:14px;padding:14px;font-weight:800;min-height:50px;text-align:center;text-decoration:none;display:block;color:#fff;transition:transform .15s}.btn:active{transform:scale(.95)}
+.b-red{background:#E11D48}.b-g{background:linear-gradient(90deg,#6D28D9,#8B5CF6)}.b-o{background:transparent;border:2px solid var(--line)}
+.lb{display:block;font-size:.85rem;color:var(--soft);margin:2px 0 4px}
+.foot{color:var(--soft);font-size:.82rem;padding:8px 2px}
+.empty{text-align:center;color:var(--soft);padding:18px 10px}
+.link{background:none;border:0;color:#FB7185;font-weight:600;padding:14px 0;min-height:48px}
+.rows{padding:4px 16px}.rw{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:#fff;padding:14px 0;min-height:52px;text-align:left}.rw:last-child{border:0}.rw b{color:var(--soft)}
+.sec{padding-top:4px}
+.op{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.op .t{flex:1}.op small{display:block;color:var(--soft)}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+.op .amt{color:#FB7185}.op .amt.ok{color:#4ADE80}
+.ck{width:44px;height:44px;margin:-8px 0 -8px -10px;display:grid;place-items:center;flex:none}.ck input{width:24px;height:24px;accent-color:#22C55E}
+.opb{flex:1;min-width:0;display:flex;gap:12px;background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0;min-height:44px}
+.done .t,.done .amt{opacity:.55}.done .amt{text-decoration:line-through}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s;z-index:20}
+.sheet{background:#15173F;border:1px solid var(--line);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .35s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow-y:auto}
+.sheet h2{margin:0 0 12px}
+.bub{background:#0E1036;border-radius:16px 16px 16px 4px;padding:12px 14px;margin-bottom:12px}
+.sheet details{border-bottom:1px solid var(--line);padding:10px 0}.sheet summary{font-weight:700;cursor:pointer;min-height:32px}.sheet details p{margin:8px 0 0;color:var(--soft)}
+.spk{background:none;border:1.5px solid var(--line);color:#fff;border-radius:99px;padding:6px 12px;font-weight:600;font-size:.85rem;margin:8px 4px 0 0;min-height:36px}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:#0A0B2A;padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.pop{animation:drop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes drop{from{transform:translateY(-24px);opacity:0}}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+img.stimg{width:100%;border-radius:14px;margin-bottom:12px;background:#fff;display:block}.pbadge{background:linear-gradient(90deg,#F2B705,#FBBF24);color:#3B2A00;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:99px;vertical-align:middle}.ck.rc{background:none;border:0;font-size:1.25rem}.rrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.rbtn{flex:none;min-height:44px;padding:10px 14px}</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+
+var S={clients:[],cc:'TG',lang:(navigator.language||'fr').slice(0,2)==='en'?'en':'fr',pin:''};
+var U={tab:'home',hf:'all',sr:30,view:'list',cur:null,q:'',filt:'all',sheet:'',armed:false,edit:null,anim:true,last:0,ok:false};
+var COL=['linear-gradient(135deg,#2563EB,#60A5FA)','linear-gradient(135deg,#16A34A,#4ADE80)','linear-gradient(135deg,#7C3AED,#A78BFA)','linear-gradient(135deg,#D97706,#FBBF24)','linear-gradient(135deg,#DB2777,#F472B6)','linear-gradient(135deg,#0891B2,#22D3EE)'];
+var T={fr:{title:'Carnet de crédit',tag:'Vos dettes clients, bien rangées.',tot:'Total à recevoir',rec:'Total récupéré',hlp:'Aide',hlpT:'Assistant du carnet',ask:'Posez une question (ex. rappel)',noans:'Aucune réponse trouvée. Essayez un mot comme client, crédit, paiement, rappel ou sauvegarde.',close:'Fermer',voiceOn:'Voix activée',voiceOff:'Voix coupée',listen:'Écouter',novoice:'La voix n’est pas disponible sur ce téléphone.',novoice2:'Pas de son ? Montez le volume média, ouvrez le lien dans Chrome, et vérifiez la synthèse vocale du téléphone (Accessibilité).',tip0:'Bonjour ! Commençons : touchez « + Ajouter une dette » pour noter votre première dette.',tip1:'Bien ! Ouvrez un client et notez sa première dette avec « Ajouter un crédit ».',tip2:'{0} client(s) à relancer. Ouvrez l’onglet « À relancer » et envoyez un rappel.',tip3:'Tout est en ordre. Pensez à faire une sauvegarde de temps en temps.',nc1:'{0} client avec une dette',ncN:'{0} clients avec une dette',all:'Tous',late:'À relancer',search:'Chercher un client',emptyT:'Votre carnet est vide',emptyD:'Appuyez sur « Nouveau client » pour noter votre première dette.',nolate:'Personne à relancer. Bravo !',newc:'+ Nouveau client',nophone:'Pas de numéro',paid:'Soldé',adv:'Avance',foot:'Les données restent sur ce téléphone. Pensez à faire une sauvegarde dans les réglages.',prom:'Promis le {0}',lateTag:'{0} j sans paiement',promLate:'Promesse non tenue',nct:'Nouveau client',name:'Nom du client',phone:'Numéro de téléphone',cancel:'Annuler',save:'Enregistrer',needname:'Entrez un nom pour continuer',added:'Client ajouté',sett:'Réglages',country:'Pays de la boutique',cnote:'La devise suit le pays choisi. Les montants déjà notés ne sont pas convertis.',lang:'Langue',pin:'Code secret (4 chiffres)',pinNote:'Laissez vide pour ne pas avoir de code. Il protège seulement l’ouverture de l’appli sur ce téléphone.',pinBad:'Le code doit avoir 4 chiffres',backupB:'Sauvegarde et restauration',savedS:'Réglages enregistrés',bk:'Sauvegarde du carnet',bkNote:'Copiez ce texte et gardez-le, par exemple dans un message WhatsApp à vous-même.',copy:'Copier la sauvegarde',copied:'Sauvegarde copiée',rs:'Restaurer',rsNote:'Collez une sauvegarde ici. Elle remplace le carnet actuel.',rsOk:'Carnet restauré',rsBad:'Sauvegarde invalide',back:'← Tous les clients',owes:'Doit',bal:'Solde',advC:'Avance du client',allpaid:'Tout est payé',amt:'Montant',note:'Note (ex. 2 sacs de riz)',addC:'Ajouter un crédit',addP:'Noter un paiement',badAmt:'Entrez un montant supérieur à 0',due:'Promesse de paiement (date)',wa:'Rappel WhatsApp',sms:'Rappel SMS',stm:'Envoyer le relevé',needph:'Ajoutez un numéro pour envoyer un rappel.',hist:'Historique',none:'Rien de noté. Saisissez un montant puis appuyez sur « Ajouter un crédit ».',tapEdit:'Touchez une ligne pour la corriger ou la supprimer.',credit:'Crédit',pay:'Paiement',del:'Supprimer ce client',delok:'Confirmer : supprimer ce client',delt:'Client supprimé',tc:'Crédit ajouté',tp:'Paiement noté',edit:'Corriger la ligne',del2:'Supprimer la ligne',del2ok:'Confirmer : supprimer la ligne',edited:'Ligne modifiée',rm:'Ligne supprimée',ver:'Payé ✓',prog:'{0}/{1} dettes payées',paidOf:'Payé : {0}',tk:'Dette marquée payée',untk:'Case décochée, paiement retiré',lock:'Entrez votre code secret',unlock:'Ouvrir le carnet',bad:'Code incorrect',rem:'Bonjour {0}, petit rappel amical : vous avez {1} à régler à la boutique.{2} Merci !',remDue:' Paiement promis le {0}.',stmH:'Relevé de compte – {0}',stmT:'Total à régler : {0}'},
+en:{title:'Credit book',tag:'Your customers’ debts, neatly kept.',tot:'Total to collect',rec:'Total recovered',hlp:'Help',hlpT:'Credit book assistant',ask:'Ask a question (e.g. reminder)',noans:'No answer found. Try a word like customer, credit, payment, reminder or backup.',close:'Close',voiceOn:'Voice on',voiceOff:'Voice off',listen:'Listen',novoice:'Voice is not available on this phone.',novoice2:'No sound? Turn up the media volume, open the link in Chrome, and check the phone’s text-to-speech (Accessibility).',tip0:'Hello! Let’s start: tap “+ Add a debt” to note your first debt.',tip1:'Good! Open a customer and note their first debt with “Add credit”.',tip2:'{0} customer(s) to chase. Open the “To chase” tab and send a reminder.',tip3:'All in order. Remember to make a backup from time to time.',nc1:'{0} customer owing money',ncN:'{0} customers owing money',all:'All',late:'To chase',search:'Search a customer',emptyT:'Your book is empty',emptyD:'Tap “New customer” to note your first debt.',nolate:'Nobody to chase. Well done!',newc:'+ New customer',nophone:'No number',paid:'Settled',adv:'Advance',foot:'Data stays on this phone. Remember to make a backup in the settings.',prom:'Promised on {0}',lateTag:'{0} d without payment',promLate:'Promise missed',nct:'New customer',name:'Customer name',phone:'Phone number',cancel:'Cancel',save:'Save',needname:'Enter a name to continue',added:'Customer added',sett:'Settings',country:'Shop country',cnote:'The currency follows the chosen country. Amounts already noted are not converted.',lang:'Language',pin:'Secret code (4 digits)',pinNote:'Leave empty for no code. It only protects opening the app on this phone.',pinBad:'The code must have 4 digits',backupB:'Backup and restore',savedS:'Settings saved',bk:'Book backup',bkNote:'Copy this text and keep it, for example in a WhatsApp message to yourself.',copy:'Copy the backup',copied:'Backup copied',rs:'Restore',rsNote:'Paste a backup here. It replaces the current book.',rsOk:'Book restored',rsBad:'Invalid backup',back:'← All customers',owes:'Owes',bal:'Balance',advC:'Customer advance',allpaid:'All paid',amt:'Amount',note:'Note (e.g. 2 bags of rice)',addC:'Add credit',addP:'Record payment',badAmt:'Enter an amount above 0',due:'Promised payment (date)',wa:'WhatsApp reminder',sms:'SMS reminder',stm:'Send statement',needph:'Add a number to send a reminder.',hist:'History',none:'Nothing yet. Enter an amount, then tap “Add credit”.',tapEdit:'Tap a line to fix or delete it.',credit:'Credit',pay:'Payment',del:'Delete this customer',delok:'Confirm: delete this customer',delt:'Customer deleted',tc:'Credit added',tp:'Payment recorded',edit:'Fix the line',del2:'Delete the line',del2ok:'Confirm: delete the line',edited:'Line updated',rm:'Line deleted',ver:'Paid ✓',prog:'{0}/{1} debts paid',paidOf:'Paid: {0}',tk:'Debt marked as paid',untk:'Unticked, payment removed',lock:'Enter your secret code',unlock:'Open the book',bad:'Wrong code',rem:'Hello {0}, a friendly reminder: you owe {1} to the shop.{2} Thank you!',remDue:' Payment promised on {0}.',stmH:'Account statement – {0}',stmT:'Total due: {0}'}};
+Object.assign(T.fr,{welcome:'Bienvenue{0} !',keep:'Gardez le contrôle sur vos dettes.',rec2:'Déjà récupéré',stLate:'En retard',sCnt:'Clients endettés',recent:'Vos clients',stRun:'En cours',stSoon:'À venir',due2:'Échéance : {0}',addDebt:'+ Ajouter une dette',navHome:'Accueil',navHist:'Historique',navStats:'Statistiques',navSett:'Réglages',hTitle:'Historique',hAll:'Tout',hPay:'Paiements',hDebt:'Dettes',payRec:'Paiement reçu',debtAdd:'Dette ajoutée',today:'Aujourd’hui',yest:'Hier',nohist:'Aucune opération pour le moment.',sTitle:'Statistiques',r7:'7 j',r30:'30 j',r90:'3 mois',r365:'1 an',sPaid:'Payées',sRate:'Taux de remboursement',sNote:'Les paiements comptent sur la période choisie. Les montants dus sont ceux d’aujourd’hui.',sTotal:'Total',newDebt:'Nouvelle dette',debtor:'Nom du débiteur',dueDate:'Date d’échéance (optionnel)',descr:'Description (optionnel)',newOnly:'Nouveau client seulement : pays et numéro',owner:'Votre nom (pour le message d’accueil)',voiceRow:'Voix de l’assistant',helpRow:'Aide et assistant'});
+Object.assign(T.en,{welcome:'Welcome{0}!',keep:'Stay in control of your debts.',rec2:'Already recovered',stLate:'Overdue',sCnt:'Debtors',recent:'Your customers',stRun:'Ongoing',stSoon:'Upcoming',due2:'Due: {0}',addDebt:'+ Add a debt',navHome:'Home',navHist:'History',navStats:'Statistics',navSett:'Settings',hTitle:'History',hAll:'All',hPay:'Payments',hDebt:'Debts',payRec:'Payment received',debtAdd:'Debt added',today:'Today',yest:'Yesterday',nohist:'No activity yet.',sTitle:'Statistics',r7:'7 d',r30:'30 d',r90:'3 months',r365:'1 year',sPaid:'Paid',sRate:'Repayment rate',sNote:'Payments count over the chosen period. Amounts owed are today’s.',sTotal:'Total',newDebt:'New debt',debtor:'Debtor name',dueDate:'Due date (optional)',descr:'Description (optional)',newOnly:'New customer only: country and number',owner:'Your name (for the welcome message)',voiceRow:'Assistant voice',helpRow:'Help and assistant'});
+Object.assign(T.fr,{relT:'RELEVÉ DE COMPTE',relNo:'N°',relClient:'CLIENT',relDate:'Date',relDesc:'Description',relAmt:'Montant',relCredits:'Total des crédits',relPaid:'Total payé',relLeft:'RESTE À PAYER',relLeft2:'Reste à payer',relSettled:'Compte soldé',relThanks:'Merci pour votre confiance !',relMore:'Les {0} dernières opérations sont affichées.',relPromise:'Paiement promis le {0}',relPaidTag:'Payé',relCredit:'Crédit',relPay:'Paiement',relShare:'📤 Partager l’image',relText:'💬 Envoyer en message WhatsApp',relHint:'Touchez « Télécharger en PDF », puis envoyez le fichier par WhatsApp depuis vos téléchargements. Sinon, gardez le doigt appuyé sur l’image pour l’enregistrer.',relNoShare:'Le partage n’est pas disponible ici. Gardez le doigt appuyé sur l’image pour l’enregistrer, ou faites une capture d’écran.'});
+Object.assign(T.en,{relT:'ACCOUNT STATEMENT',relNo:'No.',relClient:'CUSTOMER',relDate:'Date',relDesc:'Description',relAmt:'Amount',relCredits:'Total credits',relPaid:'Total paid',relLeft:'BALANCE DUE',relLeft2:'Balance due',relSettled:'Account settled',relThanks:'Thank you for your trust!',relMore:'The last {0} entries are shown.',relPromise:'Payment promised on {0}',relPaidTag:'Paid',relCredit:'Credit',relPay:'Payment',relShare:'📤 Share the image',relText:'💬 Send as a WhatsApp message',relHint:'Tap “Download as PDF”, then send the file on WhatsApp from your downloads. Otherwise, press and hold the image to save it.',relNoShare:'Sharing is not available here. Press and hold the image to save it, or take a screenshot.'});
+Object.assign(T.fr,{relPdf:'📄 Télécharger en PDF',relSaved:'PDF enregistré. Ouvrez-le dans vos téléchargements pour l’envoyer par WhatsApp.',relNoDl:'Le téléchargement n’est pas disponible ici. Gardez le doigt appuyé sur l’image pour l’enregistrer.'});
+Object.assign(T.en,{relPdf:'📄 Download as PDF',relSaved:'PDF saved. Open it from your downloads to send it on WhatsApp.',relNoDl:'Downloading is not available here. Press and hold the image to save it.'});
+Object.assign(T.fr,{proT:'Mode Pro',ben1:'Clients illimités (gratuit : {0} clients)',ben2:'Relevés et reçus illustrés en PDF et en image',ben3:'Statistiques sur 3 mois et 1 an',why_clients:'Vous avez atteint {0} clients, la limite de la version gratuite.',why_stmt:'Le relevé illustré en PDF est réservé au mode Pro. Le relevé en texte reste gratuit.',why_stats:'Les statistiques sur 3 mois et 1 an sont réservées au mode Pro.',why_gen:'Passez en mode Pro avec un code d’activation.',proOn:'Activer le mode Pro',proOk:'Mode Pro activé. Merci !',proBad:'Code invalide. Vérifiez et réessayez.',proBuy:'💬 Obtenir un code par WhatsApp',proMsg:'Bonjour, je veux un code pour le mode Pro du Carnet de crédit.',proNoContact:'Pour obtenir un code, contactez la personne qui vous a donné l’appli.',proAct:'Actif ✅',proFree:'Gratuit',textRel:'💬 Envoyer le relevé en texte (gratuit)'});
+Object.assign(T.en,{proT:'Pro mode',ben1:'Unlimited customers (free: {0} customers)',ben2:'Illustrated statements and receipts as PDF and image',ben3:'Statistics over 3 months and 1 year',why_clients:'You have reached {0} customers, the limit of the free version.',why_stmt:'The illustrated PDF statement is for Pro mode. The text statement stays free.',why_stats:'Statistics over 3 months and 1 year are for Pro mode.',why_gen:'Go Pro with an activation code.',proOn:'Activate Pro mode',proOk:'Pro mode activated. Thank you!',proBad:'Invalid code. Check it and try again.',proBuy:'💬 Get a code on WhatsApp',proMsg:'Hello, I want a code for the Pro mode of the Credit book.',proNoContact:'To get a code, contact the person who gave you the app.',proAct:'Active ✅',proFree:'Free',textRel:'💬 Send the statement as text (free)'});
+Object.assign(T.fr,{mmT:'Paiement mobile (affiché sur les rappels, relevés et reçus)',mmL:'Nom (ex. T-Money)',mmN:'Numéro',mmPay:'Payez au : {0}',rcT:'REÇU DE PAIEMENT',rcRecv:'Montant reçu',why_rcpt:'Le reçu illustré est réservé au mode Pro. Le reçu en texte reste gratuit.',remDay:'Relances du jour',remGo:'💬 Rappeler',remDone:'✓ Relancé',remNote:'WhatsApp s’ouvre avec le message prêt. Envoyez-le, puis revenez ici.',exportRow:'Exporter vers Excel (CSV)',exportOk:'Fichier enregistré. Ouvrez-le avec Excel.',csvC:'Client',csvT:'Type',csvN:'Note',csvP:'Dette payée'});
+Object.assign(T.en,{mmT:'Mobile payment (shown on reminders, statements and receipts)',mmL:'Name (e.g. T-Money)',mmN:'Number',mmPay:'Pay to: {0}',rcT:'PAYMENT RECEIPT',rcRecv:'Amount received',why_rcpt:'The illustrated receipt is for Pro mode. The text receipt stays free.',remDay:'Today’s reminders',remGo:'💬 Remind',remDone:'✓ Reminded',remNote:'WhatsApp opens with the message ready. Send it, then come back here.',exportRow:'Export to Excel (CSV)',exportOk:'File saved. Open it with Excel.',csvC:'Customer',csvT:'Type',csvN:'Note',csvP:'Debt paid'});
+function t(k,a){var s=(T[S.lang]||T.fr)[k]||k;(a||[]).forEach(function(x,i){s=s.replace('{'+i+'}',x)});return s}
+function $(i){return document.getElementById(i)}
+function load(){try{var r=localStorage.getItem('carnet');if(r){var d=JSON.parse(r);if(d&&d.clients)S=Object.assign(S,d)}}catch(e){}}
+function save(){try{localStorage.setItem('carnet',JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lc(){return S.lang==='en'?'en-GB':'fr-FR'}
+function nf(n){return new Intl.NumberFormat(lc()).format(n)}
+var C="AF|Afghanistan|93|AFN;ZA|Afrique du Sud|27|ZAR;AL|Albanie|355|ALL;DZ|Algérie|213|DZD;DE|Allemagne|49|EUR;AD|Andorre|376|EUR;AO|Angola|244|AOA;AG|Antigua-et-Barbuda|1268|XCD;SA|Arabie saoudite|966|SAR;AR|Argentine|54|ARS;AM|Arménie|374|AMD;AU|Australie|61|AUD;AT|Autriche|43|EUR;AZ|Azerbaïdjan|994|AZN;BS|Bahamas|1242|BSD;BH|Bahreïn|973|BHD;BD|Bangladesh|880|BDT;BB|Barbade|1246|BBD;BE|Belgique|32|EUR;BZ|Belize|501|BZD;BJ|Bénin|229|XOF;BT|Bhoutan|975|BTN;BY|Biélorussie|375|BYN;MM|Birmanie|95|MMK;BO|Bolivie|591|BOB;BA|Bosnie-Herzégovine|387|BAM;BW|Botswana|267|BWP;BR|Brésil|55|BRL;BN|Brunei|673|BND;BG|Bulgarie|359|BGN;BF|Burkina Faso|226|XOF;BI|Burundi|257|BIF;KH|Cambodge|855|KHR;CM|Cameroun|237|XAF;CA|Canada|1|CAD;CV|Cap-Vert|238|CVE;CF|Centrafrique|236|XAF;CL|Chili|56|CLP;CN|Chine|86|CNY;CY|Chypre|357|EUR;CO|Colombie|57|COP;KM|Comores|269|KMF;CG|Congo|242|XAF;CD|Congo (RDC)|243|CDF;KR|Corée du Sud|82|KRW;KP|Corée du Nord|850|KPW;CR|Costa Rica|506|CRC;CI|Côte d’Ivoire|225|XOF;HR|Croatie|385|EUR;CU|Cuba|53|CUP;DK|Danemark|45|DKK;DJ|Djibouti|253|DJF;DM|Dominique|1767|XCD;EG|Égypte|20|EGP;AE|Émirats arabes unis|971|AED;EC|Équateur|593|USD;ER|Érythrée|291|ERN;ES|Espagne|34|EUR;EE|Estonie|372|EUR;SZ|Eswatini|268|SZL;US|États-Unis|1|USD;ET|Éthiopie|251|ETB;FJ|Fidji|679|FJD;FI|Finlande|358|EUR;FR|France|33|EUR;GA|Gabon|241|XAF;GM|Gambie|220|GMD;GE|Géorgie|995|GEL;GH|Ghana|233|GHS;GR|Grèce|30|EUR;GD|Grenade|1473|XCD;GT|Guatemala|502|GTQ;GN|Guinée|224|GNF;GW|Guinée-Bissau|245|XOF;GQ|Guinée équatoriale|240|XAF;GY|Guyana|592|GYD;HT|Haïti|509|HTG;HN|Honduras|504|HNL;HU|Hongrie|36|HUF;IN|Inde|91|INR;ID|Indonésie|62|IDR;IQ|Irak|964|IQD;IR|Iran|98|IRR;IE|Irlande|353|EUR;IS|Islande|354|ISK;IL|Israël|972|ILS;IT|Italie|39|EUR;JM|Jamaïque|1876|JMD;JP|Japon|81|JPY;JO|Jordanie|962|JOD;KZ|Kazakhstan|7|KZT;KE|Kenya|254|KES;KG|Kirghizistan|996|KGS;KI|Kiribati|686|AUD;XK|Kosovo|383|EUR;KW|Koweït|965|KWD;LA|Laos|856|LAK;LS|Lesotho|266|LSL;LV|Lettonie|371|EUR;LB|Liban|961|LBP;LR|Liberia|231|LRD;LY|Libye|218|LYD;LI|Liechtenstein|423|CHF;LT|Lituanie|370|EUR;LU|Luxembourg|352|EUR;MK|Macédoine du Nord|389|MKD;MG|Madagascar|261|MGA;MY|Malaisie|60|MYR;MW|Malawi|265|MWK;MV|Maldives|960|MVR;ML|Mali|223|XOF;MT|Malte|356|EUR;MA|Maroc|212|MAD;MH|Îles Marshall|692|USD;MU|Maurice|230|MUR;MR|Mauritanie|222|MRU;MX|Mexique|52|MXN;FM|Micronésie|691|USD;MD|Moldavie|373|MDL;MC|Monaco|377|EUR;MN|Mongolie|976|MNT;ME|Monténégro|382|EUR;MZ|Mozambique|258|MZN;NA|Namibie|264|NAD;NR|Nauru|674|AUD;NP|Népal|977|NPR;NI|Nicaragua|505|NIO;NE|Niger|227|XOF;NG|Nigéria|234|NGN;NO|Norvège|47|NOK;NZ|Nouvelle-Zélande|64|NZD;OM|Oman|968|OMR;UG|Ouganda|256|UGX;UZ|Ouzbékistan|998|UZS;PK|Pakistan|92|PKR;PW|Palaos|680|USD;PS|Palestine|970|ILS;PA|Panama|507|PAB;PG|Papouasie-Nouvelle-Guinée|675|PGK;PY|Paraguay|595|PYG;NL|Pays-Bas|31|EUR;PE|Pérou|51|PEN;PH|Philippines|63|PHP;PL|Pologne|48|PLN;PT|Portugal|351|EUR;QA|Qatar|974|QAR;DO|République dominicaine|1809|DOP;CZ|Tchéquie|420|CZK;RO|Roumanie|40|RON;GB|Royaume-Uni|44|GBP;RU|Russie|7|RUB;RW|Rwanda|250|RWF;KN|Saint-Christophe-et-Niévès|1869|XCD;LC|Sainte-Lucie|1758|XCD;VC|Saint-Vincent-et-les-Grenadines|1784|XCD;SB|Salomon|677|SBD;SV|Salvador|503|USD;WS|Samoa|685|WST;SM|Saint-Marin|378|EUR;ST|Sao Tomé-et-Principe|239|STN;SN|Sénégal|221|XOF;RS|Serbie|381|RSD;SC|Seychelles|248|SCR;SL|Sierra Leone|232|SLE;SG|Singapour|65|SGD;SK|Slovaquie|421|EUR;SI|Slovénie|386|EUR;SO|Somalie|252|SOS;SD|Soudan|249|SDG;SS|Soudan du Sud|211|SSP;LK|Sri Lanka|94|LKR;SE|Suède|46|SEK;CH|Suisse|41|CHF;SR|Suriname|597|SRD;SY|Syrie|963|SYP;TJ|Tadjikistan|992|TJS;TW|Taïwan|886|TWD;TZ|Tanzanie|255|TZS;TD|Tchad|235|XAF;TH|Thaïlande|66|THB;TL|Timor oriental|670|USD;TG|Togo|228|XOF;TO|Tonga|676|TOP;TT|Trinité-et-Tobago|1868|TTD;TN|Tunisie|216|TND;TM|Turkménistan|993|TMT;TR|Turquie|90|TRY;TV|Tuvalu|688|AUD;UA|Ukraine|380|UAH;UY|Uruguay|598|UYU;VU|Vanuatu|678|VUV;VA|Vatican|379|EUR;VE|Venezuela|58|VES;VN|Viêt Nam|84|VND;YE|Yémen|967|YER;ZM|Zambie|260|ZMW;ZW|Zimbabwe|263|USD";
+var CT=C.split(';').map(function(x){var p=x.split('|');return{i:p[0],n:p[1],d:p[2],c:p[3]}});
+function ctry(i){return CT.filter(function(c){return c.i===i})[0]||ctry('TG')}
+function curCode(){var c=ctry(S.cc).c;return c==='XOF'||c==='XAF'?'FCFA':c}
+function fmt(n){return nf(n)+' '+curCode()}
+function cu(n){return nf(n)+'<small>'+curCode()+'</small>'}
+function flag(i){return i.replace(/./g,function(ch){return String.fromCodePoint(127397+ch.charCodeAt(0))})}
+function cname(c){try{var n=new Intl.DisplayNames([S.lang],{type:'region'}).of(c.i);if(n&&n!==c.i)return n}catch(e){}return c.n}
+function opts(sel){return CT.slice().sort(function(a,b){return cname(a).localeCompare(cname(b),S.lang)}).map(function(c){return'<option value="'+c.i+'"'+(c.i===sel?' selected':'')+'>'+flag(c.i)+' '+esc(cname(c))+' (+'+c.d+')</option>'}).join('')}
+function ts(o){return o.ts||parseInt(o.id.slice(0,-4),36)||0}
+function dfmt(ms){return new Date(ms).toLocaleDateString(lc(),{day:'numeric',month:'short',year:'numeric'})}
+function ddue(s){return dfmt(new Date(s+'T12:00:00').getTime())}
+function bal(c){return c.ops.reduce(function(a,o){return a+(o.t==='c'?o.amt:-o.amt)},0)}
+function recOf(c){return c.ops.reduce(function(s,o){return s+(o.t==='p'?o.amt:0)},0)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0')}
+function find(id){return S.clients.filter(function(c){return c.id===id})[0]}
+function phoneNum(p,cc){var r=(p||'').trim(),d=r.replace(/\D/g,'');if(r.charAt(0)==='+')return d;if(d.indexOf('00')===0)return d.slice(2);var k=ctry(cc||S.cc).d;if(d.indexOf(k)===0&&d.length>k.length+7)return d;return k+d.replace(/^0+/,'')}
+function v(id){var e=$(id);return e?e.value.trim():''}
+function color(n){var h=0;for(var i=0;i<n.length;i++)h+=n.charCodeAt(i);return COL[h%COL.length]}
+function toast(m,ms){var e=$('toast');e.textContent=m;e.className='on';setTimeout(function(){e.className=''},ms||1900)}
+function lastPay(c){var p=c.ops.filter(function(o){return o.t==='p'}).map(ts);if(p.length)return Math.max.apply(null,p);return c.ops.length?Math.min.apply(null,c.ops.map(ts)):Date.now()}
+function days(c){return Math.floor((Date.now()-lastPay(c))/864e5)}
+function missed(c){return !!c.due&&c.due<new Date().toISOString().slice(0,10)}
+function isLate(c){return bal(c)>0&&(days(c)>30||missed(c))}
+function mmLine(){return(S.mm||[]).filter(function(m){return m.n}).map(function(m){return(m.l?m.l+' : ':'')+m.n}).join(' · ')}
+function remMsg(c,b){return t('rem',[c.name,fmt(b),c.due?t('remDue',[ddue(c.due)]):''])+(mmLine()?'\n💳 '+t('mmPay',[mmLine()]):'')}
+function count(el,to){var from=U.last,t0=null;U.last=to;
+  function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);
+    el.innerHTML=cu(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f)}
+function render(){
+  var lock=S.pin&&!U.ok,body=lock?lockHTML():U.tab==='home'?(U.view==='detail'?detailHTML():homeHTML()):U.tab==='hist'?histHTML():U.tab==='stats'?statsHTML():settingsHTML();
+  $('app').innerHTML=body+(lock?'':navHTML()+sheetHTML());
+  var b=$('cnt');if(b)count(b,+b.getAttribute('data-to'));
+  U.anim=false;document.documentElement.lang=S.lang}
+function pop(){return U.anim?' pop':''}
+var FQ={fr:[['Comment ajouter un client ?','Touchez « + Ajouter une dette », écrivez le nom du client (et son numéro si c’est un nouveau client), le montant, puis « Enregistrer ». Le client est créé automatiquement.','ajouter nouveau client nom numero telephone'],['Comment noter une dette (crédit) ?','Touchez le client, entrez le montant et une note (par exemple « 2 sacs de riz »), puis « Ajouter un crédit ».','dette credit montant noter ajouter acheter'],['Comment noter un paiement ?','Sur la fiche du client, entrez le montant reçu et touchez « Noter un paiement ». Le solde baisse tout de suite.','paiement payer recu rembourser argent'],['À quoi sert la case à cocher ?','Cochez un crédit quand le client l’a payé. L’appli ajoute un paiement du même montant et la dette est marquée « Payé ✓ ». Décochez pour annuler.','case cocher coche payee verifier'],['Comment corriger une erreur ?','Touchez la ligne dans l’historique. Vous pouvez changer le montant ou la note, ou supprimer la ligne.','corriger erreur modifier supprimer annuler ligne'],['Comment envoyer un rappel ?','Ouvrez un client qui doit de l’argent et qui a un numéro, puis touchez « Rappel WhatsApp » ou « Rappel SMS ». Le message est déjà écrit.','rappel relance whatsapp sms message envoyer'],['Comment envoyer un relevé ?','Sur la fiche du client, touchez « Envoyer le relevé » : WhatsApp s’ouvre avec les dernières lignes et le total à payer.','releve compte whatsapp envoyer historique'],['À quoi sert la promesse de paiement ?','Choisissez la date promise par le client. Elle apparaît dans la liste et dans le rappel. Si elle est dépassée, le client passe dans « À relancer ».','promesse date echeance promis'],['Que montre l’onglet « À relancer » ?','Les clients qui doivent encore de l’argent et n’ont rien payé depuis plus de 30 jours, ou dont la promesse de paiement est dépassée.','relancer onglet retard 30 jours'],['Que veulent dire « à recevoir » et « récupéré » ?','« Total à recevoir » est ce que vos clients vous doivent encore. « Total récupéré » est tout ce qu’ils ont déjà payé.','total recevoir recupere solde montant'],['Comment changer le pays, la devise ou la langue ?','Ouvrez l’onglet Réglages en bas, choisissez le pays (la devise suit) et la langue, puis touchez « Enregistrer ».','pays devise langue drapeau reglages anglais'],['Comment ne pas perdre mes données ?','Elles sont enregistrées seulement sur ce téléphone. Dans les réglages, ouvrez « Sauvegarde et restauration », copiez le texte et gardez-le (par exemple dans un message WhatsApp à vous-même). Refaites-le de temps en temps.','sauvegarde perdre donnees restaurer copier telephone'],['Comment protéger l’appli ?','Dans les réglages, choisissez un code secret à 4 chiffres. Il protège l’ouverture de l’appli sur ce téléphone.','code secret proteger pin mot de passe'],['La voix ne marche pas, que faire ?','Montez le volume média du téléphone. Ouvrez le lien dans Chrome plutôt que dans une autre appli. Dans les réglages du téléphone, ouvrez Accessibilité puis Synthèse vocale, et vérifiez que « Synthèse vocale Google » est installée avec la voix française.','voix son parle entendre volume muet silence'],['À quoi servent les numéros Mobile Money ?','Dans les Réglages, ajoutez votre numéro T-Money, Flooz ou autre. Il apparaît dans les rappels, relevés et reçus pour que le client sache où payer.','mobile money tmoney flooz numero payer paiement'],['Comment envoyer un reçu de paiement ?','Sur la fiche du client, touchez l’icône 🧾 à gauche d’un paiement. Vous pouvez l’envoyer en image, en PDF ou en texte.','recu paiement quittance'],['Comment relancer plusieurs clients vite ?','Ouvrez l’onglet « À relancer » sur l’accueil. Touchez « Rappeler » à côté de chaque client : WhatsApp s’ouvre avec le message prêt.','relancer rappeler plusieurs groupe liste'],['Comment exporter vers Excel ?','Dans les Réglages, touchez « Exporter vers Excel (CSV) ». Ouvrez ensuite le fichier avec Excel ou Google Sheets.','excel export csv tableur fichier']],
+en:[['How do I add a customer?','Tap “+ Add a debt”, write the customer’s name (and number if new), the amount, then “Save”. The customer is created automatically.','add new customer name number phone'],['How do I note a debt (credit)?','Tap the customer, enter the amount and a note (for example “2 bags of rice”), then “Add credit”.','debt credit amount note add buy'],['How do I record a payment?','On the customer page, enter the amount received and tap “Record payment”. The balance drops right away.','payment pay received repay money'],['What is the tick box for?','Tick a credit when the customer has paid it. The app adds a payment of the same amount and the debt shows “Paid ✓”. Untick to undo.','box tick checkbox paid verify'],['How do I fix a mistake?','Tap the line in the history. You can change the amount or the note, or delete the line.','fix mistake edit delete undo line'],['How do I send a reminder?','Open a customer who owes money and has a number, then tap “WhatsApp reminder” or “SMS reminder”. The message is already written.','reminder chase whatsapp sms message send'],['How do I send a statement?','On the customer page, tap “Send statement”: WhatsApp opens with the latest lines and the total due.','statement account whatsapp send history'],['What is the payment promise for?','Pick the date the customer promised. It shows in the list and in the reminder. If it is missed, the customer moves to “To chase”.','promise date due promised'],['What does the “To chase” tab show?','Customers who still owe money and paid nothing for over 30 days, or whose payment promise has passed.','chase tab late 30 days'],['What do “to collect” and “recovered” mean?','“Total to collect” is what your customers still owe you. “Total recovered” is everything they have already paid.','total collect recovered balance amount'],['How do I change the country, currency or language?','Open the Settings tab at the bottom, choose the country (the currency follows) and the language, then tap “Save”.','country currency language flag settings french'],['How do I avoid losing my data?','It is saved only on this phone. In the settings, open “Backup and restore”, copy the text and keep it (for example in a WhatsApp message to yourself). Do it from time to time.','backup lose data restore copy phone'],['How do I protect the app?','In the settings, choose a 4-digit secret code. It protects opening the app on this phone.','code secret protect pin password'],['The voice does not work, what can I do?','Turn up the media volume. Open the link in Chrome rather than in another app. In the phone settings, open Accessibility, then Text-to-speech, and check that Google Speech Services is installed with the right voice.','voice sound speak hear volume mute silent'],['What are the Mobile Money numbers for?','In the Settings, add your T-Money, Flooz or other number. It shows on reminders, statements and receipts so the customer knows where to pay.','mobile money tmoney flooz number pay payment'],['How do I send a payment receipt?','On the customer page, tap the 🧾 icon to the left of a payment. You can send it as an image, a PDF or as text.','receipt payment'],['How do I remind several customers quickly?','Open the “To chase” tab on the home screen. Tap “Remind” next to each customer: WhatsApp opens with the message ready.','remind chase several group list'],['How do I export to Excel?','In the Settings, tap “Export to Excel (CSV)”. Then open the file with Excel or Google Sheets.','excel export csv spreadsheet file']]};
+var STOP=['comment','quoi','pour','que','les','des','est','une','mon','how','the','what','can','does','are','you','and','for','faire','veulent','dire'];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function faqHTML(q){var w=norm(q).split(/[^a-z0-9]+/).filter(function(x){return x.length>2&&STOP.indexOf(x)<0}),r=(FQ[S.lang]||FQ.fr).map(function(f,ix){var s=norm(f[0]+' '+f[2]);return{ix:ix,f:f,n:w.filter(function(x){return s.indexOf(x)>-1}).length}}).filter(function(x){return !w.length||x.n>0}).sort(function(a,b){return b.n-a.n});
+  return r.length?r.map(function(x){return'<details><summary>'+esc(x.f[0])+'</summary><p>'+esc(x.f[1])+'</p><button class="spk" data-a="say" data-i="'+x.ix+'">🔊 '+t('listen')+'</button></details>'}).join(''):'<p class="foot" style="padding:8px 0">'+t('noans')+'</p>'}
+var vTimer=0;
+function say(txt){var ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined'){toast(t('novoice'));return}
+  var clean=String(txt).replace(/[«»“”✓+]/g,'').replace(/\s+/g,' ');
+  try{if(ss.speaking||ss.pending)ss.cancel();ss.resume()}catch(e){}
+  clearTimeout(vTimer);
+  setTimeout(function(){try{var u=new SpeechSynthesisUtterance(clean),l=S.lang==='en'?'en':'fr',started=false,vs=ss.getVoices()||[],m=vs.filter(function(x){return x.lang.replace('_','-').slice(0,2)===l});
+    u.lang=l==='en'?'en-GB':'fr-FR';if(m[0]){u.voice=m[0];u.lang=m[0].lang.replace('_','-')}u.rate=.95;u.volume=1;
+    u.onstart=function(){started=true};u.onerror=function(ev){if(ev.error!=='interrupted'&&ev.error!=='canceled')toast(t('novoice2'),6000)};
+    ss.speak(u);vTimer=setTimeout(function(){if(!started&&!ss.speaking)toast(t('novoice2'),6000)},2500)}catch(e){toast(t('novoice'))}},120)}
+function tip(){var l=S.clients.filter(isLate).length;return !S.clients.length?t('tip0'):!S.clients.some(function(c){return c.ops.length})?t('tip1'):l?t('tip2',[l]):t('tip3')}
+var LOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#6D28D9"/><path d="M14 12h16a4 4 0 0 1 4 4v20H18a4 4 0 0 1-4-4z" fill="#fff"/><path d="M19 20h10M19 26h10" stroke="#6D28D9" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="34" r="7" fill="#F2B705"/></svg>';
+var CLIP='<svg viewBox="0 0 120 100" aria-hidden="true"><g transform="rotate(-8 42 48)"><rect x="14" y="10" width="56" height="76" rx="8" fill="#fff"/><path d="M26 34h30M26 50h30M26 66h20" stroke="#6D5CF0" stroke-width="4" stroke-linecap="round"/><rect x="34" y="4" width="20" height="10" rx="3" fill="#F2B705"/></g><g fill="#F2B705"><ellipse cx="94" cy="82" rx="20" ry="7"/><ellipse cx="94" cy="72" rx="20" ry="7"/><ellipse cx="94" cy="62" rx="20" ry="7"/></g><ellipse cx="94" cy="57" rx="20" ry="7" fill="#FFD84A"/></svg>';
+var IC={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',stats:'<path d="M5 20V11M12 20V4M19 20v-6"/>',sett:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
+function ini(n){return n.trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()}
+function st(c){var b=bal(c);return b<=0?'paid':isLate(c)?'late':(c.due&&c.due>new Date().toISOString().slice(0,10))?'soon':'run'}
+function sums(){var d=0,r=0,l=0,n=0;S.clients.forEach(function(c){var b=bal(c);r+=recOf(c);if(b>0){d+=b;n++;if(isLate(c))l+=b}});return{d:d,r:r,l:l,n:n}}
+function stat(cls,ic,lab,val,id,to){return'<div class="sc '+cls+'"><span class="ic">'+ic+'</span><span class="mid"><small class="l">'+lab+'</small><b'+(id?' id="'+id+'" data-to="'+to+'"':'')+'>'+val+'</b></span></div>'}
+function tabs(a,arr,cur){return'<div class="tabs">'+arr.map(function(x){return'<button class="tab'+(String(cur)===String(x[0])?' on':'')+'" data-a="'+a+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function dtime(ms){var d=new Date(ms),n=new Date(),hm=d.toLocaleTimeString(lc(),{hour:'2-digit',minute:'2-digit'}),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),dd=Math.round((a-new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime())/864e5);return(dd===0?t('today'):dd===1?t('yest'):dfmt(ms))+' · '+hm}
+function rr(x,a,b,w,h,r,f){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();x.fillStyle=f;x.fill()}
+function cut(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
+function d2b(u){var p=u.split(','),s=atob(p[1]),n=s.length,a=new Uint8Array(n);while(n--)a[n]=s.charCodeAt(n);return new Blob([a],{type:'image/png'})}
+function drawStmt(c){
+  var ops=c.ops.slice(-12),n=ops.length,W=800,b=bal(c),pr=b>0&&c.due,y=0,F='system-ui,"Segoe UI",Roboto,sans-serif',cr=0,pd=0;
+  c.ops.forEach(function(o){if(o.t==='c')cr+=o.amt;else pd+=o.amt});
+  var H=830+n*70+(pr?60:0)+(c.ops.length>12?40:0)+(mmLine()?50:0),cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+  function tx(s,a,bb,sz,col,al,w){x.font=(w||'600')+' '+sz+'px '+F;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='middle';x.fillText(s,a,bb)}
+  x.fillStyle='#F4F2FF';x.fillRect(0,0,W,H);
+  var g=x.createLinearGradient(0,0,W,220);g.addColorStop(0,'#4C1D95');g.addColorStop(1,'#7C3AED');x.fillStyle=g;x.fillRect(0,0,W,220);
+  x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(720,20,130,0,7);x.fill();x.beginPath();x.arc(560,210,80,0,7);x.fill();
+  rr(x,40,40,70,70,20,'#fff');tx('📒',75,76,38,'#000','center','400');
+  tx(cut(S.owner||t('title'),22),130,62,30,'#fff','left','800');tx(t('relT'),130,98,20,'#DDD6FE','left','700');
+  tx(t('relNo')+' REL-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+c.id.slice(-3).toUpperCase(),40,150,20,'#DDD6FE');tx(dfmt(Date.now()),40,182,22,'#fff','left','700');
+  for(var i=0;i<3;i++){x.beginPath();x.ellipse(700,178-i*16,48,15,0,0,7);x.fillStyle=i===2?'#FFD84A':'#F2B705';x.fill();x.strokeStyle='#C98F00';x.lineWidth=2;x.stroke()}
+  tx('💰',700,95,46,'#000','center','400');
+  y=250;rr(x,30,y,W-60,110,22,'#fff');tx(t('relClient'),60,y+28,16,'#7C6FB0','left','700');tx(cut(c.name,28),60,y+62,34,'#1B1446','left','800');if(c.phone)tx('📞 '+c.phone,60,y+94,20,'#6B6A8F');
+  y=390;rr(x,30,y,W-60,52,16,'#E7E2FF');tx(t('relDate'),55,y+26,18,'#4C1D95');tx(t('relDesc'),235,y+26,18,'#4C1D95');tx(t('relAmt'),W-55,y+26,18,'#4C1D95','right');
+  y=450;
+  ops.forEach(function(o,i){var k=o.t==='c';if(i%2===0)rr(x,30,y,W-60,64,14,'#fff');
+    tx(k?'🛒':'💵',58,y+32,28,'#000','center','400');tx(dfmt(ts(o)),90,y+32,17,'#6B6A8F');
+    tx(cut((k?t('relCredit'):t('relPay'))+(o.note?' · '+o.note:''),24),270,y+(o.paid?22:32),20,'#1B1446');
+    if(o.paid)tx('✓ '+t('relPaidTag'),270,y+46,16,'#15803D','left','700');
+    tx((k?'+':'−')+fmt(o.amt),W-55,y+32,21,k?'#BE123C':'#15803D','right','800');y+=70});
+  if(c.ops.length>12){tx(t('relMore',[12]),W/2,y+10,16,'#6B6A8F','center','500');y+=40}
+  y+=20;x.strokeStyle='#CFC8F5';x.setLineDash([6,6]);x.lineWidth=2;x.beginPath();x.moveTo(40,y);x.lineTo(W-40,y);x.stroke();x.setLineDash([]);y+=34;
+  tx(t('relCredits'),55,y,22,'#6B6A8F','left','500');tx(fmt(cr),W-55,y,22,'#BE123C','right','700');y+=44;
+  tx(t('relPaid'),55,y,22,'#6B6A8F','left','500');tx(fmt(pd),W-55,y,22,'#15803D','right','700');y+=40;
+  rr(x,30,y,W-60,110,24,b>0?'#6D28D9':'#15803D');
+  if(b>0){tx(t('relLeft'),60,y+34,20,'#DDD6FE','left','700');tx(fmt(b),60,y+76,44,'#fff','left','800');tx('💳',W-85,y+55,50,'#000','center','400')}else{tx('✅ '+t('relSettled'),W/2,y+55,38,'#fff','center','800')}
+  y+=110;if(pr){y+=40;tx('📅 '+t('relPromise',[ddue(c.due)]),W/2,y,22,'#B45309','center','700');y+=20}if(mmLine()){y+=40;tx('💳 '+t('mmPay',[mmLine()]),W/2,y,20,'#4C1D95','center','700');y+=10}
+  y+=50;tx('🙏 '+t('relThanks'),W/2,y,26,'#4C1D95','center','700');tx('Carnet de crédit · '+curCode(),W/2,y+38,16,'#9B94C9','center','500');
+  U.cv=cv;return cv.toDataURL('image/png')}
+function stmText(c){var b=bal(c),l=['🧾 *'+t('relT')+'*','👤 '+c.name,'📅 '+dfmt(Date.now()),'━━━━━━━━━━━━'];
+  c.ops.slice(-15).forEach(function(o){l.push((o.t==='c'?'🛒 ':'💵 ')+dfmt(ts(o))+' · '+t(o.t==='c'?'credit':'pay')+' '+(o.t==='c'?'+':'−')+fmt(o.amt)+(o.note?' ('+o.note+')':'')+(o.paid?' ✅':''))});
+  l.push('━━━━━━━━━━━━',b>0?'💰 *'+t('relLeft2')+' : '+fmt(b)+'*':'✅ '+t('relSettled'));
+  if(b>0&&c.due)l.push('📅 '+t('relPromise',[ddue(c.due)]));
+  if(mmLine())l.push('💳 '+t('mmPay',[mmLine()]));l.push('','🙏 '+t('relThanks'));return l.join('\n')}
+function d2u(u){var p=u.split(','),s=atob(p[1]),n=s.length,a=new Uint8Array(n);while(n--)a[n]=s.charCodeAt(n);return a}
+function mkPDF(jpg,w,h){
+  var enc=new TextEncoder(),parts=[],off=0,xs=[],PW=595.28,hh=h*PW/w,PH=Math.max(841.89,hh);
+  function put(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);off+=b.length}
+  function obj(n,body){xs[n]=off;put(n+' 0 obj\n'+body+'\nendobj\n')}
+  put('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH.toFixed(2)+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  xs[4]=off;put('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');put(jpg);put('\nendstream\nendobj\n');
+  var cs='0.957 0.949 1 rg 0 0 '+PW+' '+PH.toFixed(2)+' re f q '+PW+' 0 0 '+hh.toFixed(2)+' 0 '+(PH-hh).toFixed(2)+' cm /Im0 Do Q';
+  obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  var xr=off;put('xref\n0 6\n0000000000 65535 f \n');
+  for(var i=1;i<=5;i++)put(String(xs[i]).padStart(10,'0')+' 00000 n \n');
+  put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'})}
+function rcText(c,o){if(typeof o==='string')o=c.ops.filter(function(x){return x.id===o})[0];var l=['✅ *'+t('rcT')+'*','👤 '+c.name,'📅 '+dfmt(ts(o)),'💵 *'+fmt(o.amt)+'*'+(o.note?' ('+o.note+')':''),'━━━━━━━━━━━━',bal(c)>0?'💰 '+t('relLeft2')+' : '+fmt(bal(c)):'✅ '+t('relSettled')];
+  if(mmLine())l.push('💳 '+t('mmPay',[mmLine()]));l.push('','🙏 '+t('relThanks'));return l.join('\n')}
+function drawReceipt(c,o){
+  var W=800,b=bal(c),mm=mmLine(),H=860+(o.note?40:0)+(mm?50:0),cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),F='system-ui,"Segoe UI",Roboto,sans-serif',y=0;
+  function tx(s,a,bb,sz,col,al,w){x.font=(w||'600')+' '+sz+'px '+F;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='middle';x.fillText(s,a,bb)}
+  x.fillStyle='#F0FDF4';x.fillRect(0,0,W,H);
+  var g=x.createLinearGradient(0,0,W,230);g.addColorStop(0,'#14532D');g.addColorStop(1,'#16A34A');x.fillStyle=g;x.fillRect(0,0,W,230);
+  x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(700,20,130,0,7);x.fill();x.beginPath();x.arc(80,230,90,0,7);x.fill();
+  rr(x,40,40,70,70,20,'#fff');tx('📒',75,76,38,'#000','center','400');
+  tx(cut(S.owner||t('title'),22),130,62,30,'#fff','left','800');tx(t('rcT'),130,98,20,'#BBF7D0','left','700');
+  tx(t('relNo')+' REC-'+new Date(ts(o)).toISOString().slice(0,10).replace(/-/g,'')+'-'+o.id.slice(-3).toUpperCase(),40,160,20,'#BBF7D0');tx(dfmt(ts(o)),40,192,22,'#fff','left','700');
+  x.beginPath();x.arc(400,250,62,0,7);x.fillStyle='#fff';x.fill();x.beginPath();x.arc(400,250,50,0,7);x.fillStyle='#22C55E';x.fill();tx('✓',400,252,64,'#fff','center','800');
+  tx(t('rcRecv'),W/2,345,22,'#4B5563','center','600');tx('+'+fmt(o.amt),W/2,405,62,'#15803D','center','800');
+  y=460;rr(x,30,y,W-60,o.note?190:150,22,'#fff');tx(t('relClient'),60,y+30,16,'#6B7280','left','700');tx(cut(c.name,28),60,y+66,34,'#14301F','left','800');if(c.phone)tx('📞 '+c.phone,60,y+104,20,'#6B7280');
+  if(o.note)tx('🛒 '+cut(o.note,34),60,y+150,22,'#14301F');
+  y+=(o.note?190:150)+30;rr(x,30,y,W-60,110,24,b>0?'#6D28D9':'#15803D');
+  if(b>0){tx(t('relLeft'),60,y+34,20,'#DDD6FE','left','700');tx(fmt(b),60,y+76,44,'#fff','left','800')}else tx('✅ '+t('relSettled'),W/2,y+55,38,'#fff','center','800');
+  y+=110;if(mm){y+=40;tx('💳 '+t('mmPay',[mm]),W/2,y,20,'#14532D','center','700');y+=10}
+  y+=50;tx('🙏 '+t('relThanks'),W/2,y,26,'#14532D','center','700');tx('Carnet de crédit · '+curCode(),W/2,y+38,16,'#6B7280','center','500');
+  U.cv=cv;return cv.toDataURL('image/png')}
+function saveFile(blob,fn,msg){
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){if(!d){toast(t('relNoDl'),6000);return}return d.save({filename:fn,data:blob}).then(function(){toast(msg,6000)})}).catch(function(e){if(!e||e.code!=='declined')toast(t('relNoDl'),6000)});return}
+  try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1000);toast(msg,6000)}catch(e){toast(t('relNoDl'),6000)}}
+function navHTML(){var k=[['home','navHome'],['hist','navHist'],['stats','navStats'],['sett','navSett']];
+  return'<button class="addbtn'+((U.tab==='home'&&U.view==='list')?'':' hide')+'" data-a="add">'+t('addDebt')+'</button><nav class="nav">'+k.map(function(x){return'<button class="nv'+(U.tab===x[0]?' on':'')+'" data-a="tab" data-t="'+x[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[x[0]]+'</svg><span>'+t(x[1])+'</span></button>'}).join('')+'</nav>'}
+function lockHTML(){return'<div class="top pop">'+LOGO+'<div class="tt"><h1>'+t('title')+'</h1><p>'+t('lock')+'</p></div></div><div class="card"><input class="f" id="lk" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn b-g" style="width:100%" data-a="unlock">'+t('unlock')+'</button></div>'}
+function btns(a){return'<div class="row"><button class="btn b-o" data-a="close">'+t('cancel')+'</button><button class="btn b-g" data-a="'+a+'">'+t('save')+'</button></div>'}
+function sheetHTML(){var s=U.sheet,b='';if(!s)return'';
+  if(s==='add')b='<h2>'+t('newDebt')+'</h2><input class="f" id="nn" list="dl" placeholder="'+t('debtor')+'" autocomplete="off"><datalist id="dl">'+S.clients.map(function(c){return'<option value="'+esc(c.name)+'">'}).join('')+'</datalist><input class="f" id="nm" inputmode="numeric" placeholder="'+t('amt')+' ('+curCode()+')"><label class="lb">'+t('dueDate')+'</label><input class="f" id="nd" type="date"><input class="f" id="nt2" placeholder="'+t('descr')+'" autocomplete="off"><label class="lb">'+t('newOnly')+'</label><select class="f" id="nc">'+opts(S.cc)+'</select><input class="f" id="np" placeholder="'+t('phone')+'" inputmode="tel">'+btns('save-debt');
+  else if(s==='stmt'){var sc=find(U.cur);b='<h2>'+t(U.kind==='rcpt'?'rcT':'stm')+'</h2><img class="stimg" alt="'+t(U.kind==='rcpt'?'rcT':'stm')+'" src="'+U.img+'"><p class="foot" style="padding:0 0 8px">'+t('relHint')+'</p><button class="btn b-g" style="width:100%;margin-bottom:10px" data-a="stm-pdf">'+t('relPdf')+'</button><button class="btn b-o" style="width:100%;margin-bottom:10px" data-a="stm-share">'+t('relShare')+'</button>'+(sc&&sc.phone?'<a class="btn b-o" style="margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/'+phoneNum(sc.phone,sc.cc)+'?text='+encodeURIComponent(U.kind==='rcpt'?rcText(sc,U.rid):stmText(sc))+'">'+t('relText')+'</a>':'')+'<button class="btn b-o" style="width:100%" data-a="close">'+t('close')+'</button>'}
+  else if(s==='help')b='<h2>'+t('hlpT')+'</h2><div class="bub">'+tip()+' <button class="spk" data-a="say" data-k="tip" aria-label="'+t('listen')+'">🔊</button></div><button class="spk" style="margin:0 0 10px" data-a="voice">'+(S.voice===false?'🔇 '+t('voiceOff'):'🔊 '+t('voiceOn'))+'</button><input class="f" id="hq" placeholder="'+t('ask')+'" autocomplete="off"><div id="hl">'+faqHTML('')+'</div><button class="btn b-o" style="width:100%;margin-top:10px" data-a="close">'+t('close')+'</button>';
+  else if(s==='backup')b='<h2>'+t('bk')+'</h2><p class="foot" style="padding:0 0 8px">'+t('bkNote')+'</p><textarea class="f" id="bk" rows="4" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn b-g" style="width:100%;margin-bottom:14px" data-a="copy">'+t('copy')+'</button><p class="foot" style="padding:0 0 8px">'+t('rsNote')+'</p><textarea class="f" id="rs" rows="3"></textarea><div class="row"><button class="btn b-o" data-a="close">'+t('cancel')+'</button><button class="btn b-red" data-a="restore">'+t('rs')+'</button></div>';
+  else if(s==='edit'){var o=find(U.cur).ops.filter(function(x){return x.id===U.edit})[0];if(!o)return'';
+    b='<h2>'+t('edit')+'</h2><input class="f" id="ea" inputmode="numeric" value="'+o.amt+'"><input class="f" id="en" value="'+esc(o.note||'')+'" autocomplete="off">'+btns('save-edit')+'<button class="link" data-a="del-op">'+t(U.armed?'del2ok':'del2')+'</button>'}
+  return'<div class="ov" data-a="close"><div class="sheet">'+b+'</div></div>'}
+
+function homeHTML(){
+  var m=sums(),list=S.clients.filter(function(c){return c.name.toLowerCase().indexOf(U.q.toLowerCase())>-1&&(U.filt==='all'||isLate(c))}).sort(function(x,y){return bal(y)-bal(x)});
+  var h='<div class="top'+pop()+'">'+LOGO+'<div class="tt"><h1>'+t('title')+'</h1><p>'+t('tag')+'</p></div><button class="ib" data-a="help" aria-label="'+t('hlp')+'">?</button></div>';
+  h+='<div class="banner">'+CLIP+'<div><h2>'+t('welcome',[S.owner?', '+esc(S.owner):''])+'</h2><p>'+t('keep')+'</p></div></div>';
+  h+='<div class="grid2">'+stat('st-b','💼',t('tot'),cu(m.d),'cnt',m.d)+stat('st-g','✅',t('rec2'),cu(m.r))+stat('st-r','⏰',t('stLate'),cu(m.l))+stat('st-p','👥',t('sCnt'),m.n)+'</div>';
+  h+='<h2 class="sh">📋 '+t('recent')+'</h2><div class="'+(U.anim?'in':'')+'">';
+  if(S.clients.length)h+=tabs('filt',[['all',t('all')],['late',t('late')+' ('+S.clients.filter(isLate).length+')']],U.filt);
+  if(S.clients.length>3)h+='<input class="search" id="q" placeholder="'+t('search')+'" value="'+esc(U.q)+'">';
+  if(U.filt==='late'){var rl=S.clients.filter(function(c){return isLate(c)&&c.phone});if(rl.length)h+='<div class="card"><b>'+t('remDay')+'</b><p class="foot" style="padding:2px 0 8px">'+t('remNote')+'</p>'+rl.map(function(c){var dn=c.rem&&new Date(c.rem).toDateString()===new Date().toDateString();return'<div class="rrow"><span class="mid"><b>'+esc(c.name)+'</b><small>'+fmt(bal(c))+'</small></span><a class="btn b-g rbtn" data-a="rem" data-id="'+c.id+'" target="_blank" rel="noopener" href="https://wa.me/'+phoneNum(c.phone,c.cc)+'?text='+encodeURIComponent(remMsg(c,bal(c)))+'">'+t(dn?'remDone':'remGo')+'</a></div>'}).join('')+'</div>'}
+  if(!S.clients.length)h+='<div class="card empty"><div style="font-size:2.5rem">📒</div><b>'+t('emptyT')+'</b><br>'+t('emptyD')+'</div>';
+  else if(!list.length&&U.filt==='late')h+='<div class="card empty">'+t('nolate')+'</div>';
+  list.forEach(function(c,i){var b=bal(c),s=st(c),sub=c.due&&b>0?t('due2',[ddue(c.due)]):(c.phone?esc(c.phone):t('nophone'));
+    h+='<button class="client" style="--i:'+i+'" data-a="open" data-id="'+c.id+'"><span class="av" style="background:'+color(c.name)+'">'+esc(ini(c.name))+'</span><span class="mid"><b>'+esc(c.name)+'</b><small>'+sub+'</small></span><span class="rt"><span class="amt s-'+s+'">'+(b>0?fmt(b):b<0?t('adv'):t('paid'))+'</span><span class="badge b-'+s+'">'+t({late:'stLate',run:'stRun',soon:'stSoon',paid:'paid'}[s])+'</span></span></button>'});
+  return h+'</div>'}
+function histHTML(){
+  var a=[];S.clients.forEach(function(c){c.ops.forEach(function(o){if(U.hf==='all'||(U.hf==='p'&&o.t==='p')||(U.hf==='c'&&o.t==='c'))a.push({c:c,o:o,t:ts(o)})})});
+  a.sort(function(x,y){return y.t-x.t});a=a.slice(0,100);
+  var h='<div class="top"><h1 class="tt">🕘 '+t('hTitle')+'</h1></div>'+tabs('hfilt',[['all',t('hAll')],['p',t('hPay')],['c',t('hDebt')]],U.hf);
+  if(!a.length)return h+'<div class="card empty">'+t('nohist')+'</div>';
+  return h+'<div class="tl'+(U.anim?' in':'')+'">'+a.map(function(x,i){var p=x.o.t==='p';return'<button class="ti" style="--i:'+i+'" data-a="open" data-id="'+x.c.id+'"><span class="tdot '+(p?'pp':'cc')+'">'+(p?'✓':'↗')+'</span><span class="mid"><b>'+t(p?'payRec':'debtAdd')+'</b><small>'+esc(x.c.name)+(x.o.note?' · '+esc(x.o.note):'')+'</small><span class="tam'+(p?' g':'')+'">'+(p?'+ ':'')+fmt(x.o.amt)+'</span><small>'+dtime(x.t)+'</small></span></button>'}).join('')+'</div>'}
+function statsHTML(){
+  var lim=Date.now()-U.sr*864e5,m=sums(),rec=0,CI=339.29,off=0;
+  S.clients.forEach(function(c){c.ops.forEach(function(o){if(o.t==='p'&&ts(o)>=lim)rec+=o.amt})});
+  var run=m.d-m.l,tot=rec+m.l+run,P=[rec,m.l,run],col=['#22C55E','#EF4444','#3B82F6'],lab=[t('sPaid'),t('stLate'),t('stRun')];
+  var svg='<svg viewBox="0 0 140 140" class="donut" aria-hidden="true"><g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="54" fill="none" stroke="#252863" stroke-width="18"/>';
+  if(tot)P.forEach(function(v,i){var L=v/tot*CI;if(L>0){svg+='<circle class="seg" cx="70" cy="70" r="54" fill="none" stroke="'+col[i]+'" stroke-width="18" stroke-dasharray="'+L.toFixed(2)+' '+(CI-L).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'"/>';off+=L}});
+  svg+='</g><text x="70" y="68" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">'+nf(tot)+'</text><text x="70" y="84" text-anchor="middle" fill="#A9AEDD" font-size="9">'+curCode()+' · '+t('sTotal')+'</text></svg>';
+  var lg=P.map(function(v,i){return'<div class="lg"><span class="ld" style="background:'+col[i]+'"></span><span><b>'+lab[i]+'</b><small>'+fmt(v)+' ('+(tot?Math.round(v/tot*100):0)+'%)</small></span></div>'}).join('');
+  return'<div class="top"><h1 class="tt">📊 '+t('sTitle')+'</h1></div>'+tabs('srange',[[7,t('r7')],[30,t('r30')],[90,t('r90')],[365,t('r365')]],U.sr)+'<div class="card donutc">'+svg+'<div>'+lg+'</div></div><div class="rate"><div><small>'+t('sRate')+'</small><b>'+(tot?Math.round(rec/tot*100):0)+'%</b></div><div class="bars"><i style="height:30%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:90%"></i></div></div><p class="foot">'+t('sNote')+'</p>'}
+function settingsHTML(){
+  return'<div class="top"><h1 class="tt">⚙️ '+t('navSett')+'</h1></div><div class="card"><label class="lb">'+t('owner')+'</label><input class="f" id="so" value="'+esc(S.owner||'')+'" autocomplete="off"><label class="lb">'+t('country')+'</label><select class="f" id="sc">'+opts(S.cc)+'</select><p class="foot" style="padding:0 0 10px">'+t('cnote')+'</p><label class="lb">'+t('lang')+'</label><select class="f" id="sl"><option value="fr"'+(S.lang==='fr'?' selected':'')+'>Français</option><option value="en"'+(S.lang==='en'?' selected':'')+'>English</option></select><label class="lb">'+t('pin')+'</label><input class="f" id="sp" type="password" inputmode="numeric" maxlength="4" value="'+esc(S.pin)+'"><p class="foot" style="padding:0 0 10px">'+t('pinNote')+'</p><label class="lb">'+t('mmT')+'</label>'+[0,1].map(function(i){var m=(S.mm||[])[i]||{};return'<div class="row"><input class="f" id="mn'+i+'" placeholder="'+t('mmL')+'" value="'+esc(m.l||'')+'"><input class="f" id="mv'+i+'" inputmode="tel" placeholder="'+t('mmN')+'" value="'+esc(m.n||'')+'"></div>'}).join('')+'<button class="btn b-g" style="width:100%" data-a="save-sett">'+t('save')+'</button></div><div class="card rows"><button class="rw" data-a="voice-set"><span>🔊 '+t('voiceRow')+'</span><b>'+t(S.voice===false?'voiceOff':'voiceOn')+'</b></button><button class="rw" data-a="backup"><span>☁️ '+t('backupB')+'</span><b>›</b></button><button class="rw" data-a="help"><span>🎧 '+t('helpRow')+'</span><b>›</b></button><button class="rw" data-a="export"><span>📊 '+t('exportRow')+'</span><b>›</b></button></div><p class="foot">'+t('foot')+'</p>'}
+function detailHTML(){
+  var c=find(U.cur);if(!c){U.view='list';return homeHTML()}
+  var b=bal(c),ab=Math.abs(b);
+  var h='<div class="top'+pop()+'"><button class="ib" data-a="back" aria-label="'+t('back')+'">←</button><div class="tt"><h1>'+esc(c.name)+'</h1><p>'+(c.phone?esc(c.phone):t('nophone'))+'</p></div></div><div class="grid2">'+stat(b>0?'st-r':'st-b','💼',t(b>0?'owes':'bal'),cu(ab),'cnt',ab)+stat('st-g','✅',t('rec2'),cu(recOf(c)))+'</div>'+(b<0?'<p class="foot">'+t('advC')+'</p>':b===0?'<p class="foot">'+t('allpaid')+'</p>':'');
+  h+='<div class="sec'+(U.anim?' in':'')+'"><div class="card"><input class="f" id="am" placeholder="'+t('amt')+'" inputmode="numeric"><input class="f" id="nt" placeholder="'+t('note')+'" autocomplete="off"><label class="lb">'+t('due')+'</label><input class="f" id="du" type="date" value="'+esc(c.due||'')+'">'
+   +'<div class="row"><button class="btn b-red" data-a="op" data-t="c">'+t('addC')+'</button><button class="btn b-g" data-a="op" data-t="p">'+t('addP')+'</button></div></div>';
+  if(c.phone&&b>0){var m=encodeURIComponent(remMsg(c,b));
+    h+='<div class="row" style="margin-top:12px"><a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+phoneNum(c.phone,c.cc)+'?text='+m+'">'+t('wa')+'</a><a class="btn b-o" href="sms:+'+phoneNum(c.phone,c.cc)+'?&body='+m+'">'+t('sms')+'</a></div>'}
+  else if(b>0)h+='<p class="foot">'+t('needph')+'</p>';
+  if(c.ops.length)h+='<button class="btn b-o" style="margin-top:10px;width:100%" data-a="stmt">🧾 '+t('stm')+'</button>';
+  var dn=c.ops.filter(function(o){return o.t==='c'}),dp=dn.filter(function(o){return o.paid});h+='<h2 style="margin:22px 0 2px">'+t('hist')+'</h2>'+(dn.length?'<p class="foot" style="padding:0 0 4px">'+t('prog',[dp.length,dn.length])+'</p>':'');
+  if(!c.ops.length)h+='<div class="empty">'+t('none')+'</div>';else h+='<p class="foot" style="padding:0 0 4px">'+t('tapEdit')+'</p>';
+  c.ops.slice().reverse().forEach(function(o,i){
+    h+='<div class="op'+(o.paid?' done':'')+'" style="--i:'+i+'">'+(o.t==='c'?'<label class="ck"><input type="checkbox" aria-label="'+t('ver')+'" data-a="tick" data-id="'+o.id+'"'+(o.paid?' checked':'')+'></label>':'<button class="ck rc" data-a="receipt" data-id="'+o.id+'" aria-label="'+t('rcT')+'">🧾</button>')+'<button class="opb" data-a="editop" data-id="'+o.id+'"><span class="dot" style="background:'+(o.t==='c'?'var(--red)':'var(--g2)')+'"></span><span class="t">'+t(o.t==='c'?'credit':'pay')+(o.note?' · '+esc(o.note):'')+'<small>'+dfmt(ts(o))+(o.paid?' · '+t('ver'):'')+'</small></span><b class="amt'+(o.t==='p'?' ok':'')+'">'+(o.t==='c'?'+':'−')+fmt(o.amt)+'</b></button></div>'});
+  h+='<button class="link" data-a="del">'+t(U.armed?'delok':'del')+'</button></div>';
+  return h}
+
+function amtOf(id){return parseInt(v(id).replace(/\D/g,''),10)}
+function bad(id,k){var i=$(id);i.placeholder=t(k);i.value='';i.focus()}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-a]');if(!el)return;
+  if(el.className==='ov'&&e.target!==el)return;
+  var a=el.getAttribute('data-a'),c;
+  if(a==='help'){U.sheet='help';U.armed=false;render();if(S.voice!==false)say(tip())}
+  else if(a==='say'){var qi=el.getAttribute('data-i');say(el.getAttribute('data-k')==='tip'?tip():FQ[S.lang][qi][0]+'. '+FQ[S.lang][qi][1])}
+  else if(a==='voice'){S.voice=S.voice===false;save();try{window.speechSynthesis.cancel()}catch(x){}render();if(S.voice)say(tip())}
+  else if(a==='settings'){U.tab='sett';render()}
+  else if(a==='add'){U.sheet='add';render();$('nn').focus()}
+  else if(a==='close'){try{window.speechSynthesis.cancel()}catch(x){}U.sheet='';U.armed=false;render()}
+  else if(a==='filt'){U.filt=el.getAttribute('data-f');render()}
+  else if(a==='hfilt'){U.hf=el.getAttribute('data-f');render()}
+  else if(a==='srange'){var rg=+el.getAttribute('data-f');U.sr=rg;render()}
+  else if(a==='tab'){U.tab=el.getAttribute('data-t');U.view='list';U.sheet='';U.anim=true;U.last=0;render();window.scrollTo(0,0)}
+  else if(a==='voice-set'){S.voice=S.voice===false;save();render()}
+  else if(a==='unlock'){if(v('lk')===S.pin){U.ok=true;U.anim=true;render()}else{toast(t('bad'))}}
+  else if(a==='save-debt'){var dn=v('nn');if(!dn){bad('nn','needname');return}var da=amtOf('nm');if(!da){bad('nm','badAmt');return}
+    var dc=S.clients.filter(function(x){return x.name.toLowerCase()===dn.toLowerCase()})[0];
+    if(!dc){dc={id:uid(),name:dn,phone:v('np'),cc:v('nc')||S.cc,ops:[]};S.clients.push(dc)}else if(!dc.phone&&v('np'))dc.phone=v('np');
+    dc.ops.push({id:uid(),t:'c',amt:da,note:v('nt2'),ts:Date.now()});if(v('nd'))dc.due=v('nd');
+    save();U.sheet='';render();toast(t('tc'))}
+  else if(a==='save-sett'){var p=v('sp');if(p&&!/^\d{4}$/.test(p)){toast(t('pinBad'));return}
+    S.cc=v('sc')||S.cc;S.lang=v('sl')||S.lang;S.pin=p;S.owner=v('so');S.mm=[0,1].map(function(i){return{l:v('mn'+i),n:v('mv'+i)}}).filter(function(m){return m.n});U.ok=true;U.last=0;save();U.sheet='';render();toast(t('savedS'))}
+  else if(a==='backup'){U.sheet='backup';render()}
+  else if(a==='copy'){var ta=$('bk');ta.select();try{navigator.clipboard.writeText(ta.value)}catch(x){}try{document.execCommand('copy')}catch(x){}toast(t('copied'))}
+  else if(a==='restore'){try{var d=JSON.parse(v('rs'));if(!d||!Array.isArray(d.clients))throw 0;S=Object.assign({clients:[],cc:'TG',lang:S.lang,pin:''},d);U.sheet='';U.ok=true;U.last=0;save();render();toast(t('rsOk'))}catch(x){toast(t('rsBad'))}}
+  else if(a==='open'){U.cur=el.getAttribute('data-id');U.tab='home';U.view='detail';U.armed=false;U.anim=true;U.last=0;render();window.scrollTo(0,0)}
+  else if(a==='back'){U.view='list';U.armed=false;U.anim=true;U.last=0;render()}
+  else if(a==='op'){var amt=amtOf('am');if(!amt){bad('am','badAmt');return}
+    c=find(U.cur);var ty=el.getAttribute('data-t');U.last=Math.abs(bal(c));
+    c.ops.push({id:uid(),t:ty,amt:amt,note:v('nt'),ts:Date.now()});save();render();toast(t(ty==='c'?'tc':'tp'))}
+  else if(a==='tick'){c=find(U.cur);var tid=el.getAttribute('data-id'),co=c.ops.filter(function(x){return x.id===tid})[0];U.last=Math.abs(bal(c));
+    if(!co.paid){co.paid=true;c.ops.push({id:uid(),t:'p',amt:co.amt,note:t('paidOf',[co.note||fmt(co.amt)]),ts:Date.now(),for:co.id});toast(t('tk'))}
+    else{co.paid=false;c.ops=c.ops.filter(function(x){return x.for!==co.id});toast(t('untk'))}
+    save();render()}
+  else if(a==='rem'){var rc=find(el.getAttribute('data-id'));if(rc){rc.rem=Date.now();save()}setTimeout(render,600)}
+  else if(a==='receipt'){var rcc=find(U.cur),ro=rcc.ops.filter(function(x){return x.id===el.getAttribute('data-id')})[0];U.rid=ro.id;U.img=drawReceipt(rcc,ro);U.kind='rcpt';U.sheet='stmt';render()}
+  else if(a==='export'){var rows=[[t('csvC'),t('phone'),t('relDate'),t('csvT'),t('relAmt'),t('csvN'),t('csvP')]];S.clients.forEach(function(c){c.ops.forEach(function(o){rows.push([c.name,c.phone||'',new Date(ts(o)).toISOString().slice(0,10),t(o.t==='c'?'credit':'pay'),o.amt,o.note||'',o.paid?t('relPaidTag'):''])})});
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(x){return'"'+String(x).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n');saveFile(new Blob([csv],{type:'text/csv'}),'carnet-de-credit.csv',t('exportOk'))}
+  else if(a==='stmt'){var sc2=find(U.cur);U.kind='stmt';U.img=drawStmt(sc2);U.sheet='stmt';render()}
+  else if(a==='stm-pdf'){var pc=find(U.cur),pdf=mkPDF(d2u(U.cv.toDataURL('image/jpeg',.92)),U.cv.width,U.cv.height),fn=(U.kind==='rcpt'?'Recu-':'Releve-')+(pc.name.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'client')+'.pdf';saveFile(pdf,fn,t('relSaved'))}
+  else if(a==='stm-share'){var fl=new File([d2b(U.img)],'releve.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:t('stmH',[find(U.cur).name])}).catch(function(){})}else toast(t('relNoShare'),6000)}
+  else if(a==='editop'){U.edit=el.getAttribute('data-id');U.sheet='edit';U.armed=false;render()}
+  else if(a==='save-edit'){var m=amtOf('ea');if(!m){bad('ea','badAmt');return}
+    c=find(U.cur);var o=c.ops.filter(function(x){return x.id===U.edit})[0];U.last=Math.abs(bal(c));o.amt=m;o.note=v('en');c.ops.forEach(function(x){if(x.for===o.id)x.amt=m});save();U.sheet='';render();toast(t('edited'))}
+  else if(a==='del-op'){if(!U.armed){U.armed=true;render();return}
+    c=find(U.cur);U.last=Math.abs(bal(c));var dop=c.ops.filter(function(x){return x.id===U.edit})[0];if(dop&&dop.for){var cr=c.ops.filter(function(x){return x.id===dop.for})[0];if(cr)cr.paid=false}c.ops=c.ops.filter(function(x){return x.id!==U.edit&&x.for!==U.edit});save();U.sheet='';U.armed=false;render();toast(t('rm'))}
+  else if(a==='del'){if(!U.armed){U.armed=true;render();return}
+    S.clients=S.clients.filter(function(x){return x.id!==U.cur});save();U.view='list';U.armed=false;U.anim=true;U.last=0;render();toast(t('delt'))}
+});
+document.addEventListener('change',function(e){if(e.target.id==='du'){var c=find(U.cur),am=$('am').value,nt=$('nt').value;c.due=e.target.value;save();render();$('am').value=am;$('nt').value=nt}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='lk'){e.preventDefault();document.querySelector('[data-a=unlock]').click()}});
+document.addEventListener('input',function(e){if(e.target.id==='hq'){$('hl').innerHTML=faqHTML(e.target.value);return}if(e.target.id==='q'){U.q=e.target.value;var p=e.target.selectionStart;render();var i=$('q');if(i){i.focus();i.setSelectionRange(p,p)}}});
+load();render();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+</body>
+</html>
